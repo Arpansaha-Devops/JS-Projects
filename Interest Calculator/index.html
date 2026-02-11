@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Interest Calculator -- </title>
+
+<style>
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+h1{
+    font-size: 2rem;
+    font-family: 'Times New Roman', Times, serif;
+    text-align: center;
+     position: absolute;
+     top: 50%;
+     left: 50%;
+     transform: translate(-50%,-666%);
+}
+
+
+.parent{
+    height: 100dvh;
+    width: 100dvw;
+    position: relative;
+    overflow: hidden;
+}
+
+form {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    height: 380px;
+    width: 350px;
+    border: 2px solid #222;
+    border-radius: 12px;
+    background: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    padding: 32px 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+
+}
+
+label {
+    min-width: 80px;
+    font-size: 1.2rem;
+    color: #222;
+    font-weight: 500;
+    margin-right: 12px;
+    text-align: right;
+}
+
+input[type="number"] {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.2s;
+}
+input[type="number"]:focus {
+    border: 1.5px solid #0078d7;
+}
+
+button {
+    margin-top: 18px;
+    padding: 10px 0;
+    background: #0078d7;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+button:hover {
+    background: #005fa3;
+}
+
+
+</style>
+
+</head>
+<body>
+    
+
+<h1> Simple Interest Calculator </h1>
+
+
+<div class="parent">
+
+
+<form action="">
+    <div class="form-group">
+        <label for="amount">Amount</label>
+        <input type="number" id="amount" placeholder="Enter Amount" autocomplete="off">
+    </div>
+    <div class="form-group">
+        <label for="interest">Interest</label>
+        <input type="number" id="interest" placeholder="Enter Interest" autocomplete="off">
+    </div>
+    <div class="form-group">
+        <label for="year">Year</label>
+        <input type="number" id="year" placeholder="Enter Year" autocomplete="off">
+    </div>
+    <button type="button" onclick='calculate()'>Submit</button>
+    <span id="total" > Toatl : 0.00 $ </span>
+
+</form>
+
+</div>
+
+
+
+<script src="index.js"></script>
+</body>
+</html>

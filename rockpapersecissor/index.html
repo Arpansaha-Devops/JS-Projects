@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissor</title>
+   <style>
+    
+body, html {
+  font-family: 'Poppins', Arial, sans-serif;
+  font-weight: 600;
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: radial-gradient(circle at top, #1f2937 0%, #111827 100%);
+  color: #f9fafb;
+  overflow: hidden;
+  box-sizing: border-box;
+  position: relative; /* ✅ added */
+}
+
+h1 {
+  margin-top: 2rem;
+  font-size: 2.5rem;
+  color: #60a5fa;
+  text-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+  letter-spacing: 1px;
+}
+
+.container {
+  margin-top: 1rem;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.container > button {
+  font-size: 4.5rem;
+  min-width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  text-align: center;
+  border: none;
+  background: linear-gradient(145deg, #1e40af, #3b82f6);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.container > button:hover {
+  background: linear-gradient(145deg, #2563eb, #60a5fa);
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(96, 165, 250, 0.7);
+}
+
+#playerchoice,
+#computerchoice {
+  margin-top: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #e5e7eb;
+  letter-spacing: 0.5px;
+}
+
+#result {
+  margin-top: 1.5rem;
+  font-size: 2rem;
+  font-weight: 800;
+  height: 3rem;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  transition: color 0.3s ease, transform 0.3s ease;
+  text-align: center;
+}
+
+.score {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  font-size: 1.2rem;
+  color: #d1d5db;
+  text-transform: uppercase;
+  flex-wrap: wrap;
+}
+
+.score span {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.8rem 1.4rem;
+  border-radius: 12px;
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(3px);
+  min-width: 150px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+#reset {
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #f9fafb;
+  background: linear-gradient(145deg, #dc2626, #ef4444);
+  border: none;
+  padding: 0.7rem 2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  bottom: 0;
+  margin-bottom: 2rem; /* keeps button visible */
+}
+
+#reset:hover {
+  background: linear-gradient(145deg, #ef4444, #f87171);
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.7);
+}
+
+.hide{
+  visibility: hidden;
+}
+
+/* For responsiveness -- */
+
+/* Tablets (max-width: 1024px) */
+@media (max-width: 1024px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .container > button {
+    font-size: 3.5rem;
+    min-width: 7rem;
+    height: 7rem;
+  }
+
+  .score span {
+    min-width: 120px;
+    padding: 0.6rem 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Mobile Large (max-width: 768px) */
+@media (max-width: 768px) {
+  body, html {
+    overflow-y: hidden;
+    padding-bottom: 2rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    margin-top: 1.5rem;
+    text-align: center;
+  }
+
+  .container {
+    gap: 1.2rem;
+  }
+
+  .container > button {
+    font-size: 3rem;
+    min-width: 6rem;
+    height: 6rem;
+  }
+
+  #result {
+    font-size: 1.6rem;
+  }
+
+  .score {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .score span {
+    width: 100%;
+    max-width: 260px;
+    font-size: 1rem;
+  }
+
+  #reset {
+    padding: 0.6rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Mobile Small (max-width: 480px) */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .container > button {
+    font-size: 2.5rem;
+    min-width: 5rem;
+    height: 5rem;
+  }
+
+  #playerchoice,
+  #computerchoice {
+    font-size: 0.9rem;
+  }
+
+  #result {
+    font-size: 1.4rem;
+  }
+
+  .score span {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.8rem;
+  }
+
+  #reset {
+    font-size: 0.9rem;
+  }
+}
+
+
+   </style>
+</head>
+<body>
+    <h1>Rock Paper & Scissors - 🎮</h1>
+
+    <div class="container">
+        <button  onclick="myGame('rock')">👊</button>
+        <button onclick="myGame('paper')">🤚</button>
+        <button  onclick="myGame('scissors')">✌️</button>
+    </div>
+
+
+    <div id="playerchoice">PLAYER :</div>
+    <div id="computerchoice">COMPUTER :</div>
+    <div id="result"></div>
+
+    <div class="score">
+     <span id="player">PLAYER SCORE: 0</span>
+     <span id="computer">COMPUTER SCORE : 0</span>
+     <span id="tie">TIE : 0</span>
+    </div>
+
+
+<button id="reset">🔄 Reset Game</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

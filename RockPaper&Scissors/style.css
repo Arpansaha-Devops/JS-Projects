@@ -1,0 +1,42 @@
+body,html{
+     font-family: Arial, sans-serif;
+    font-weight: bold;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+
+#choices{
+    margin-top: 4.5rem;
+}
+
+
+#choices button{
+    font-size: 7.5rem;
+    min-width: 160px;
+    margin: 0 10px;
+    border-radius: 250px;
+    background-color: hsl(200, 100%, 50%);
+    cursor: pointer;
+    transition: background-color 0.5s ease;
+}
+#choices button:hover{
+    background-color: hsl(200, 100%, 70%);
+}
+#playerDisplay{
+    margin: 1.2rem;
+    font-weight: 800;
+    font-size: 1.4rem;
+}
+
+#computerDisplay{
+     font-weight: 800;
+    font-size: 1.4rem;
+}
+
+#resultDisplay{
+    font-weight: 800; 
+}
